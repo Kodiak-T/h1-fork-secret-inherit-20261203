@@ -1,0 +1,10 @@
+name: H1 fork PR secret inheritance control
+on:
+  workflow_dispatch:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  call_reusable:
+    uses: ./.github/workflows/reusable.yml
+    secrets: inherit

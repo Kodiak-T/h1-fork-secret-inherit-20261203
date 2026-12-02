@@ -1,0 +1,14 @@
+name: H1 reusable secret presence control
+on:
+  workflow_call:
+    secrets:
+      H1_FORK_CANARY:
+        required: false
+jobs:
+  presence:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Print presence only
+        env:
+          H1_CANARY_PRESENT: ${{ secrets.H1_FORK_CANARY != '' }}
+        run: echo "H1_CANARY_PRESENT=$H1_CANARY_PRESENT actor=$GITHUB_ACTOR event=$GITHUB_EVENT_NAME"
